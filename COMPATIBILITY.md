@@ -1,5 +1,13 @@
 # Compatibility record
 
+## DSH 0.3.0-rc.1 compatibility patch (local, 2026-12-14)
+
+Host logs show DSH NEXT v2.0.27-next skipping this bundle on DSH 0.3.0-rc.1 solely because of `engines.dsh: ^0.2.0-rc.2`. Source review found no direct use of the removed 0.3 APIs (agent-loop factory, Session.create, deepseekAuth, list_agents, worktree API, session-status inject); the plugin uses stable Cordis seams (tools/skills/inject/connection.fetch/slots/pluginManager). This patch widens `engines.dsh` and the `@deepseek-ai/dsh` peer to `^0.2.0-rc.2 || >=0.3.0-0 <0.4.0-0`. No runtime code, config shape or external behavior is changed.
+
+Verification: `npm run check` passes; the host compatibility evaluator now admits 0.2.x and 0.3.0-rc.1 under both plain and prerelease-aware semver. Four pre-existing environment-dependent unit tests still fail identically on unmodified HEAD (Windows symlink EPERM ×2, POSIX-only path assertion, `npm` missing from the test subprocess PATH); one integration test remains skipped without `DSH_TEST_RUNTIME`. Live in-host loading/settings smoke is NOT claimed.
+
+---
+
 Checked: 2026-10-20
 
 ## 0.2.0 — latest-tracking installs, self-update, diagnostic prompt (2026-10-20)
