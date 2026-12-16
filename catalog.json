@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "generatedAt": "2026-10-31T11:54:59.557Z",
+  "generatedAt": "2026-12-11T13:30:00.000Z",
   "channel": "main",
   "packages": [
     {
@@ -16,36 +16,24 @@
       "available": true
     },
     {
-      "id": "planners-source-index",
-      "title": "来源索引",
-      "description": "保存资料来源与定位",
-      "dependencies": [],
-      "internal": true,
+      "id": "planners-note",
+      "title": "Planners-note",
+      "description": "纯净无锚点 Markdown 人机协作编辑器：所见即所得、红绿行内修订与淡黄存疑标记",
+      "dependencies": [
+        "planners-review-core"
+      ],
+      "internal": false,
       "hidden": false,
       "runtime": null,
-      "repository": "thePlannerIvan/planners-source-index",
-      "channel": "main",
-      "available": true
-    },
-    {
-      "id": "planners-report-kit",
-      "title": "报告装配",
-      "description": "统一生成离线报告",
-      "dependencies": [],
-      "internal": true,
-      "hidden": false,
-      "runtime": null,
-      "repository": "thePlannerIvan/planners-report-kit",
+      "repository": "thePlannerIvan/planners-note",
       "channel": "main",
       "available": true
     },
     {
       "id": "planners-fact-check",
       "title": "事实核查",
-      "description": "检查事实与来源的一致性",
-      "dependencies": [
-        "planners-source-index"
-      ],
+      "description": "来源台账写入校验与事实核查门禁",
+      "dependencies": [],
       "internal": true,
       "hidden": false,
       "runtime": null,
@@ -54,42 +42,28 @@
       "available": true
     },
     {
-      "id": "planners-method-wiki",
-      "title": "方法库",
-      "description": "共享策略与研究方法",
-      "dependencies": [],
-      "internal": true,
-      "hidden": false,
-      "runtime": null,
-      "repository": "thePlannerIvan/planners-method-wiki",
-      "channel": "main",
-      "available": true
-    },
-    {
-      "id": "planners-ppt-hell",
-      "title": "PPT 制作",
-      "description": "从材料生成可编辑 PPT",
+      "id": "planners-board",
+      "title": "视觉画布与 PPT",
+      "description": "用可控 SVG、架构图与图表制作商业提案、单页图与可编辑 PPTX/PDF",
       "dependencies": [
         "planners-review-core",
-        "planners-source-index",
-        "planners-fact-check",
-        "planners-report-kit"
+        "planners-fact-check"
       ],
       "internal": false,
       "hidden": false,
       "runtime": "ppt",
-      "repository": "thePlannerIvan/planners-ppt-hell",
+      "repository": "thePlannerIvan/planners-board",
       "channel": "main",
       "available": true
     },
     {
-      "id": "planners-proposal-system",
+      "id": "planners-proposal",
       "title": "策略提案",
       "description": "共创策略判断与方案结构",
       "dependencies": [
         "planners-review-core",
-        "planners-source-index",
-        "planners-method-wiki",
+        "planners-note",
+        "planners-fact-check",
         "sparkling",
         "storytelling",
         "slide-copy"
@@ -97,7 +71,7 @@
       "internal": false,
       "hidden": false,
       "runtime": null,
-      "repository": "thePlannerIvan/Planners-Proposal-System",
+      "repository": "thePlannerIvan/planners-proposal",
       "channel": "main",
       "available": true
     },
@@ -107,9 +81,8 @@
       "description": "展开逐页文案、素材与来源",
       "dependencies": [
         "planners-review-core",
-        "planners-source-index",
+        "planners-note",
         "planners-fact-check",
-        "planners-method-wiki",
         "storytelling",
         "slide-copy"
       ],
@@ -121,11 +94,24 @@
       "available": true
     },
     {
+      "id": "planners-methods",
+      "title": "个人方法库",
+      "description": "将历史项目与实战复盘沉淀为可检索、可演进的个人 Markdown 方法库",
+      "dependencies": [],
+      "internal": false,
+      "hidden": false,
+      "runtime": null,
+      "repository": "thePlannerIvan/planners-methods",
+      "channel": "main",
+      "available": true
+    },
+    {
       "id": "editor",
       "title": "文章校对",
-      "description": "全文可编辑的修订页：点绿同意、点红不改、未点默认接受",
+      "description": "三层中文文章校对：红绿内联建议，点绿采纳、点红保留、未点一律保持原文（opt-in）",
       "dependencies": [
-        "planners-review-core"
+        "planners-review-core",
+        "planners-note"
       ],
       "internal": false,
       "hidden": false,
@@ -139,8 +125,7 @@
       "title": "定性分析",
       "description": "分析访谈与开放文本",
       "dependencies": [
-        "planners-source-index",
-        "planners-report-kit"
+        "planners-fact-check"
       ],
       "internal": false,
       "hidden": false,
@@ -154,8 +139,7 @@
       "title": "定量分析",
       "description": "分析结构化数据并生成报告",
       "dependencies": [
-        "planners-source-index",
-        "planners-report-kit"
+        "planners-fact-check"
       ],
       "internal": false,
       "hidden": false,
@@ -169,8 +153,8 @@
       "title": "幻灯片文案",
       "description": "页面角色、标题链与文案规范",
       "dependencies": [],
-      "internal": true,
-      "hidden": true,
+      "internal": false,
+      "hidden": false,
       "runtime": null,
       "repository": "thePlannerIvan/slide-copy",
       "channel": "main",
@@ -181,8 +165,8 @@
       "title": "叙事方法",
       "description": "组织叙事推进与认知节奏",
       "dependencies": [],
-      "internal": true,
-      "hidden": true,
+      "internal": false,
+      "hidden": false,
       "runtime": null,
       "repository": "thePlannerIvan/storytelling",
       "channel": "main",
@@ -193,25 +177,34 @@
       "title": "策略研讨",
       "description": "围绕材料共创业务判断",
       "dependencies": [],
-      "internal": true,
-      "hidden": true,
+      "internal": false,
+      "hidden": false,
       "runtime": null,
       "repository": "thePlannerIvan/sparkling",
       "channel": "main",
       "available": true
     },
     {
-      "id": "video-idea-system",
-      "title": "视频创意",
-      "description": "从核心洞察到可录口播与念稿审阅",
-      "dependencies": [
-        "planners-review-core",
-        "planners-source-index"
-      ],
+      "id": "keywords",
+      "title": "领域杠杆词图谱",
+      "description": "把陌生专业领域的核心术语做成可视化思维导图与一键调用词库",
+      "dependencies": [],
       "internal": false,
       "hidden": false,
       "runtime": null,
-      "repository": "thePlannerIvan/video-idea-system",
+      "repository": "thePlannerIvan/keywords",
+      "channel": "main",
+      "available": true
+    },
+    {
+      "id": "planning-before-create-skill",
+      "title": "Skill 工程准则",
+      "description": "用 OKR、深模块 CLI 与确定性门禁把工作流沉淀为可靠 Agent Skill",
+      "dependencies": [],
+      "internal": false,
+      "hidden": false,
+      "runtime": null,
+      "repository": "thePlannerIvan/planning-before-create-skill",
       "channel": "main",
       "available": true
     },
